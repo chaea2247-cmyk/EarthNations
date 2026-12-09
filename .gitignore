@@ -1,0 +1,11 @@
+.gradle/
+build/
+run/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+server/world/
+server/logs/
+server/crash-reports/
+server/mods/*.jar
