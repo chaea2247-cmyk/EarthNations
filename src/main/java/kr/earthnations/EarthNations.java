@@ -2,6 +2,8 @@ package kr.earthnations;
 
 import com.mojang.logging.LogUtils;
 import kr.earthnations.command.NationCommands;
+import kr.earthnations.protection.ClaimProtection;
+import kr.earthnations.web.WebMapService;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -15,6 +17,10 @@ public final class EarthNations {
 
     public EarthNations(IEventBus modEventBus, ModContainer modContainer) {
         NeoForge.EVENT_BUS.addListener(NationCommands::register);
-        LOGGER.info("Earth Nations {} initialized for Minecraft 1.21.4", "0.1.0");
+        NeoForge.EVENT_BUS.addListener(ClaimProtection::onBreak);
+        NeoForge.EVENT_BUS.addListener(ClaimProtection::onPlace);
+        NeoForge.EVENT_BUS.addListener(WebMapService::start);
+        NeoForge.EVENT_BUS.addListener(WebMapService::stop);
+        LOGGER.info("Earth Nations {} initialized for Minecraft 1.21.4", "0.2.0");
     }
 }
