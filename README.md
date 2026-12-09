@@ -1,41 +1,69 @@
 # Earth Nations
 
-A Minecraft Java 1.21.4 NeoForge mod project for a Korean-language geopolitical Earth server.
+A Korean-language geopolitical Minecraft Java 1.21.4 server mod built for NeoForge 21.4.x and Java 21.
 
-## Settings
-- Minecraft Java 1.21.4
-- NeoForge 21.4.x
-- Java 21
-- Earth map: 1:1000 scale
-- Military direction: realistic-modern (planned)
-- Project: Earth Nations
+## Version 0.2.0
 
-## First milestone (0.1.0)
-Server commands:
-- `/nation create <name>` — create a nation; the command issuer becomes its leader.
-- `/nation list` — list registered nations.
-- `/nation info <name>` — show its leader, founding timestamp, and members.
-- `/nation help` — command help.
+### Implemented in the mod
+- Nation creation, joining, leaving and public nation directory
+- Town founding at the player's current chunk, town center and mayor record
+- Persistent chunk claims and unclaims
+- Basic block place/break protection for claimed chunks; nation members and operators can build
+- A 7x7 in-game claim map
+- President and government appointments (finance, defense, foreign affairs, interior)
+- Personal wallet, national treasury, deposits and authorized withdrawals
+- Configurable tax rate and manual tax payments
+- Bilateral alliances, war declarations and peace
+- Basic live web territory viewer and read-only JSON API
 
-Nation records persist in `<world>/earthnations/nations.json`. Players do not need to install this server-side mod on their clients.
+### Prototype limitations
+- Membership is currently open via /nation join; invitations and recruitment approvals are not implemented.
+- Towns are currently records with a center chunk; city districts, town halls and mayor permissions are not yet implemented.
+- Protection currently covers block placing and breaking; containers, doors, redstone, fluids, pistons and entity interactions need more protection hooks.
+- Tax rate is stored and displayed, but automatic scheduled tax collection is not implemented. Citizens can pay with /nation tax pay.
+- War capture is immediate when /nation claim overwrites a nation at war. Timed sieges, frontline rules, lives and war scores are not yet implemented.
+- There are no native guns, ammo, tanks, ships or aircraft in this mod yet. See docs/MILITARY_AND_WEBMAP.md for an optional 1.21.4 modpack integration.
+- The built-in territory page plots Minecraft chunk X/Z coordinates. Earth latitude/longitude calibration and national borders rendered directly on a 3D Earth basemap are still future work.
+
+## Commands
+- /nation create <name>
+- /nation join <nation>
+- /nation leave
+- /nation list
+- /nation info <nation>
+- /nation town create <name>
+- /nation town list
+- /nation claim
+- /nation unclaim
+- /nation map
+- /nation president set <player>
+- /nation government appoint <finance|defense|foreign|interior> <player>
+- /nation tax set <percent>
+- /nation tax pay <amount>
+- /nation tax info
+- /nation bank balance
+- /nation bank deposit <amount>
+- /nation bank withdraw <amount>
+- /nation ally add/remove <nation>
+- /nation war declare/peace <nation>
+- /nation military
+- /nation help
+
+## Persistence
+Data is stored in the active world folder:
+- earthnations/nations.json
+- earthnations/territory.json
+- earthnations/wallets.json
+
+Back up these files together with the world.
 
 ## Build
 Requirements: JDK 21 and Gradle 9.2.1.
-On Windows run `build.bat`, or use `gradle clean build --no-daemon`.
-Output: `build/libs/earthnations-0.1.0.jar`.
+On Windows run build.bat, or use gradle clean build --no-daemon.
+Output: build/libs/earthnations-0.2.0.jar.
 
-GitHub Actions builds the mod on pushes and pull requests to `main` and uploads the JAR as a workflow artifact.
+GitHub Actions builds the mod on pushes and pull requests to main and uploads the JAR as an artifact.
 
 ## World setup
-See [docs/EARTH_MAP_SETUP.md](docs/EARTH_MAP_SETUP.md) and [docs/SERVER_DEPLOY.md](docs/SERVER_DEPLOY.md). The large Earth world download is not included in this repository.
-
-## Roadmap
-1. Persistent nations and commands (current)
-2. Towns, mayors, residents, ranks, and claim permissions
-3. Chunk borders and protection
-4. Treasury, taxes, banking, and trade
-5. Diplomacy, alliances, treaties, and wars
-6. Modern military equipment and balanced warfare
-7. Live map overlays, web dashboard, and Discord
-
-This project does not bundle third-party mods. Verify exact 1.21.4 / NeoForge compatibility before adding dependencies to a production server.
+See docs/EARTH_MAP_SETUP.md, docs/SERVER_DEPLOY.md and docs/MILITARY_AND_WEBMAP.md.
+The 1:1000 Earth world archive and third-party mods are not bundled in this repository.
