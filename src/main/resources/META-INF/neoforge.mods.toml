@@ -8,8 +8,9 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="Earth Nations Team"
 description='''
-Earth Nations is a server-side geopolitical nations and warfare mod for Minecraft 1.21.4.
-The first development milestone provides persistent nation creation and lookup commands.
+A server-side geopolitical nations mod for Minecraft 1.21.4.
+Includes nation and town creation, chunk claims and basic protection, government roles,
+a shared treasury and wallets, diplomacy, wars, and a read-only live web territory map.
 '''
 
 [[dependencies.${mod_id}]]
