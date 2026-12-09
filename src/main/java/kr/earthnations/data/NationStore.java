@@ -27,13 +27,12 @@ public final class NationStore {
 
     public static Map<String, Nation> load(MinecraftServer server) {
         Path file = getFile(server);
-        if (!Files.exists(file)) {
-            return new TreeMap<>();
-        }
-
+        if (!Files.exists(file)) return new TreeMap<>();
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             Map<String, Nation> loaded = GSON.fromJson(reader, DATA_TYPE);
-            return loaded == null ? new TreeMap<>() : new TreeMap<>(loaded);
+            Map<String, Nation> result = loaded == null ? new TreeMap<>() : new TreeMap<>(loaded);
+            result.values().forEach(Nation::normalizeAfterLoad);
+            return result;
         } catch (IOException | JsonParseException exception) {
             throw new IllegalStateException("Could not read nation data at " + file, exception);
         }
@@ -42,13 +41,11 @@ public final class NationStore {
     public static void save(MinecraftServer server, Map<String, Nation> nations) {
         Path file = getFile(server);
         Path temporary = file.resolveSibling("nations.json.tmp");
-
         try {
             Files.createDirectories(file.getParent());
             try (Writer writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {
                 GSON.toJson(nations, DATA_TYPE, writer);
             }
-
             try {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             } catch (AtomicMoveNotSupportedException ignored) {
@@ -60,8 +57,6 @@ public final class NationStore {
     }
 
     private static Path getFile(MinecraftServer server) {
-        return server.getWorldPath(LevelResource.ROOT)
-                .resolve("earthnations")
-                .resolve("nations.json");
+        return server.getWorldPath(LevelResource.ROOT).resolve("earthnations").resolve("nations.json");
     }
 }
