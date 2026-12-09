@@ -16,6 +16,11 @@ public final class Nation {
     public Map<String, String> government;
     public List<String> allies;
     public List<String> wars;
+    public Map<String, String> invitations;
+    public Map<String, String> electionVotes;
+    public boolean electionOpen;
+    public String electionOpenedAt;
+    public long lastTaxDay;
     public long treasury;
     public double taxRate;
 
@@ -25,6 +30,8 @@ public final class Nation {
         government = new LinkedHashMap<>();
         allies = new ArrayList<>();
         wars = new ArrayList<>();
+        invitations = new LinkedHashMap<>();
+        electionVotes = new LinkedHashMap<>();
         taxRate = 5.0;
     }
 
@@ -34,8 +41,8 @@ public final class Nation {
         this.leader = leader;
         this.president = leader;
         this.foundedAt = foundedAt;
-        this.members.add(leader);
-        this.government.put("president", leader);
+        members.add(leader);
+        government.put("president", leader);
     }
 
     public void normalizeAfterLoad() {
@@ -44,9 +51,11 @@ public final class Nation {
         if (government == null) government = new LinkedHashMap<>();
         if (allies == null) allies = new ArrayList<>();
         if (wars == null) wars = new ArrayList<>();
+        if (invitations == null) invitations = new LinkedHashMap<>();
+        if (electionVotes == null) electionVotes = new LinkedHashMap<>();
         if (president == null || president.isBlank()) president = leader;
         if (taxRate < 0 || taxRate > 25) taxRate = 5.0;
-        if (leader != null && !containsIgnoreCase(members, leader)) members.add(leader);
+        if (leader != null && !hasMember(leader)) members.add(leader);
         if (president != null) government.putIfAbsent("president", president);
     }
 
